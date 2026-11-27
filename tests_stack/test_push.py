@@ -1,6 +1,6 @@
 # CAPACITE VALIDE
 from stack import create_stack, push
-from test_creation import read_metadata, read_metadata_with_functions
+from tests_stack.test_creation import read_metadata, read_metadata_with_functions
 
 print("*"*100)
 print("* TEST CREATION VALIDE")

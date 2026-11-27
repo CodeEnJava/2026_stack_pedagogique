@@ -1,5 +1,5 @@
 from stack import create_stack, peek, get_stack, STACK_ERROR_CODE_INDEX, STACK_ERROR_MESSAGES, push, is_valid_stack
-from test_creation import read_metadata, read_metadata_with_functions
+from tests_stack.test_creation import read_metadata, read_metadata_with_functions
 
 def print_error_message(entite):
     # pour afficher les erreurs à partir de la stack
@@ -31,8 +31,6 @@ sommet = peek(result_stack_valide)
 
 print(f"sommet :{sommet}")
 print_error_message(result_stack_valide)
-
-
 
 print("********************************************")
 print("*    TEST PEEK-002                          ")
@@ -68,14 +66,4 @@ sommet = peek(result_stack_invalide)
 
 print(f"sommet :{sommet}")
 print_error_message(result_stack_invalide)
-
-
-
-
-
-
-
-
-
-
 

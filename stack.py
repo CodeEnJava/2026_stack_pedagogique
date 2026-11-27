@@ -328,11 +328,6 @@ def get_information_message(catalogue_stack):
 # ============================================================
 
 
-# TODO
-
-
-# pop
-
 def push(catalogue_stack, element):
 
     # Vérifier la structure de la pile
@@ -403,6 +398,43 @@ def peek(catalogue_stack):
     stack[STACK_ERROR_CODE_INDEX] = STACK_ERROR_NONE
 
     return stack[current_index]
+
+
+def pop(catalogue_stack):
+    """
+    Retire et retourne l'élément qui se trouve au sommet de la pile
+
+    Args:
+        catalogue_stack:
+
+    Returns:
+        objet| None : l'élément retiré ou None si impossible
+    """
+    stack = get_stack(catalogue_stack)
+
+    if not is_valid_stack(stack):
+        return None
+
+    if is_empty(stack):
+        stack[STACK_ERROR_CODE_INDEX] = STACK_ERROR_EMPTY
+        return None
+
+    # calculer l'index du sommet
+    current_index = (
+        stack[STACK_CURRENT_SIZE_INDEX]
+        + STACK_METADATA_SIZE - 1
+    )
+
+    # récupérer l'élément qui se trouve au sommet
+    element = stack[current_index]
+
+    # libérer l'emplacement
+    stack[current_index] = 0
+
+    # Actualiser les métadonnées
+    stack[STACK_CURRENT_SIZE_INDEX] -= 1
+    stack[STACK_ERROR_CODE_INDEX] = STACK_ERROR_NONE
+    return element
 
 
 
