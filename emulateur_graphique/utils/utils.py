@@ -1,3 +1,5 @@
+import math
+
 from emulateur_graphique.couleurs.StringColor import StringColor
 
 import os
@@ -152,3 +154,11 @@ def lecture_couleur():
     bleu = int_to_hex(lecture_byte("Entrer la composante bleu : "))
 
     return "#"+rouge+vert+bleu
+
+# modif pour la vidéo 16
+def arrondir(nombre):
+    if not (isinstance(nombre, float) or isinstance(nombre, int)):
+        raise ValueError(
+            "Le paramètre 'nombre' n'est pas un nombre décimal"
+        )
+    return math.floor(nombre + 0.5)

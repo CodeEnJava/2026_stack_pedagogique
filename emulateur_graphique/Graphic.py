@@ -1,7 +1,7 @@
 from emulateur_graphique.Pixel import Pixel
 from emulateur_graphique.Point import Point
 from emulateur_graphique.couleurs.StringColor import StringColor
-from emulateur_graphique.utils.utils import clear_screen
+from emulateur_graphique.utils.utils import clear_screen, arrondir
 
 
 class Graphic:
@@ -60,11 +60,52 @@ class Graphic:
         if not isinstance(point, Point):
             return -3
 
-        if 0<= point.x < self.__width and  0<= point.y < self.__height:
-            self.__pixels[point.y][point.x].set_color(color)
+        # modifications
+        # if 0<= point.x < self.__width and  0<= point.y < self.__height:
+        #     self.__pixels[point.y][point.x].set_color(color)
+        #     return 1
+
+        x = arrondir(point.x)
+        y = arrondir(point.y)
+        x, y = self.geometric_to_pixel(Point(x,y))
+
+        if 0<= x < self.__width and  0<= y < self.__height:
+            self.__pixels[y][x].set_color(color)
             return 1
 
         return -1
+
+    def geometric_to_pixel(self, point):
+        """
+        Convertit un point géométrique en coordonnées de pixel.
+
+        Args:
+            point: Un objet de type Point.
+
+        Returns:
+            tuple[int, int]: Les coordonnées du pixel.
+        """
+        x_pixel = self.__width // 2 + point.x
+        y_pixel = self.__height // 2 - point.y
+
+        return x_pixel, y_pixel
+
+    def pixel_to_geometric(self, x_pixel, y_pixel):
+        """
+        Convertit des coordonnées de pixel en coordonnées
+        géométriques.
+
+        Args:
+            x_pixel: Abscisse du pixel.
+            y_pixel: Ordonnée du pixel.
+
+        Returns:
+            Point: Le point géométrique correspondant.
+        """
+        x = x_pixel - self.__width // 2
+        y = self.__height // 2 - y_pixel
+
+        return Point(x, y)
 
 
 

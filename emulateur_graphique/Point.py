@@ -67,3 +67,65 @@ class Point:
         self.__x += dx
         self.__y += dy
 
+    def rotate(self,centre,angle):
+        """
+
+        Args:
+            centre: un objet de type Point
+            angle: exprimé en degré
+
+        Returns:
+
+        """
+
+        if not isinstance(centre,Point):
+            raise ValueError(
+                "Le paramètre 'centre' n'est pas un objet de type Point"
+            )
+
+        if not ( isinstance(angle, float) or isinstance(angle, int)):
+            raise ValueError(
+                "Le paramètre 'angle' n'est pas un nombre"
+            )
+
+        angle_radian = math.radians(angle)
+
+        cos_angle = math.cos(angle_radian)
+        sin_angle = math.sin(angle_radian)
+
+        xp = centre.x +(self.__x - centre.x)*cos_angle + (self.__y - centre.y)*sin_angle
+        yp = centre.y -(self.__x - centre.x)*sin_angle + (self.__y - centre.y)*cos_angle
+
+        self.__x = xp
+        self.__y = yp
+
+    def homothety(self,centre,coef):
+        """
+
+        Args:
+            centre: Un objet de type Point, qui représente le centre de l'homothétie
+            coef:  coefficient d'agrandissement ou de réduction
+
+        Returns:
+
+        """
+        if not isinstance(centre,Point):
+            raise ValueError(
+                "Le paramètre 'centre' n'est pas un objet de type Point"
+            )
+        # correctif avant de faire les tests
+        if not (isinstance(coef, float) or isinstance(coef,int)):
+            raise ValueError(
+                "Le paramètre 'coef' n'est pas un nombre"
+            )
+
+        self.__x = centre.x + coef*(-centre.x + self.__x)
+        self.__y = centre.y + coef*(-centre.y + self.__y)
+
+    def clone(self):
+        """
+
+        Returns:
+
+        """
+        return Point(self.__x,self.__y,self.__name)
