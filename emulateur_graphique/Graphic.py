@@ -1,17 +1,29 @@
+from enum import Enum
+
 from emulateur_graphique.Pixel import Pixel
 from emulateur_graphique.Point import Point
 from emulateur_graphique.couleurs.StringColor import StringColor
 from emulateur_graphique.utils.utils import clear_screen, arrondir
 
 
+class GraphicMode(Enum):
+    GRAPHIC = "graphique"
+    GEOMETRIC = "geometrique"
+
+    def __str__(self):
+        return self.value
+
+
+
 class Graphic:
 
     __bg_color = "#888888"
 
-    def __init__(self,width, height):
+    def __init__(self,width, height, mode = GraphicMode.GRAPHIC):
 
         self.__width  = width
         self.__height = height
+        self.__mode = mode
 
         # la matrice de Pixels
         self.__pixels = [
@@ -27,12 +39,26 @@ class Graphic:
                 )
 
     # GETTERS
-
-    def get_width(self):
+    @property
+    def width(self):
         return self.__width
-
-    def get_height(self):
+    @property
+    def height(self):
         return self.__height
+
+    @property
+    def mode(self):
+        return self.__mode
+
+    # SETTER
+    @mode.setter
+    def mode(self,mode):
+
+        if not isinstance(mode, GraphicMode):
+            raise ValueError(
+                "Le paramètre 'mode' n'est pas valide."
+            )
+        self.__mode = mode
 
     def show(self):
 
@@ -60,52 +86,38 @@ class Graphic:
         if not isinstance(point, Point):
             return -3
 
-        # modifications
-        # if 0<= point.x < self.__width and  0<= point.y < self.__height:
-        #     self.__pixels[point.y][point.x].set_color(color)
-        #     return 1
+        x, y = self.point_to_pixel(point)
 
-        x = arrondir(point.x)
-        y = arrondir(point.y)
-        x, y = self.geometric_to_pixel(Point(x,y))
+        x = arrondir(x)
+        y = arrondir(y)
 
         if 0<= x < self.__width and  0<= y < self.__height:
             self.__pixels[y][x].set_color(color)
             return 1
 
+
         return -1
 
-    def geometric_to_pixel(self, point):
-        """
-        Convertit un point géométrique en coordonnées de pixel.
+    def point_to_pixel(self, point:Point):
 
-        Args:
-            point: Un objet de type Point.
-
-        Returns:
-            tuple[int, int]: Les coordonnées du pixel.
-        """
-        x_pixel = self.__width // 2 + point.x
-        y_pixel = self.__height // 2 - point.y
+        if not isinstance(point, Point):
+            raise ValueError(
+                "Le paramètre 'point' n'est pas un objet de type Point."
+            )
+        if self.__mode == GraphicMode.GRAPHIC:
+            x_pixel = point.x
+            y_pixel = point.y
+        else:
+            x_pixel = self.__width // 2 + point.x
+            y_pixel = self.__height //2 - point.y
 
         return x_pixel, y_pixel
 
-    def pixel_to_geometric(self, x_pixel, y_pixel):
-        """
-        Convertit des coordonnées de pixel en coordonnées
-        géométriques.
 
-        Args:
-            x_pixel: Abscisse du pixel.
-            y_pixel: Ordonnée du pixel.
 
-        Returns:
-            Point: Le point géométrique correspondant.
-        """
-        x = x_pixel - self.__width // 2
-        y = self.__height // 2 - y_pixel
 
-        return Point(x, y)
+
+
 
 
 

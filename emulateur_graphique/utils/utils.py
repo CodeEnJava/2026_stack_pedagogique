@@ -1,9 +1,8 @@
 import math
-
-from emulateur_graphique.couleurs.StringColor import StringColor
-
 import os
 import subprocess
+
+from emulateur_graphique.couleurs.StringColor import StringColor
 
 
 def clear_screen():
@@ -155,10 +154,11 @@ def lecture_couleur():
 
     return "#"+rouge+vert+bleu
 
-# modif pour la vidéo 16
 def arrondir(nombre):
-    if not (isinstance(nombre, float) or isinstance(nombre, int)):
+
+    if not(isinstance(nombre, float) or isinstance(nombre,int)):
         raise ValueError(
-            "Le paramètre 'nombre' n'est pas un nombre décimal"
+            "Le paramètre doit-être un nombre"
         )
     return math.floor(nombre + 0.5)
+
