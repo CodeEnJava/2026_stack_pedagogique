@@ -115,3 +115,6 @@ class Stack:
 
     def get_lifo(self):
         return self.__lifo.copy()
+
+    def get_size(self):
+        return self.__current_size

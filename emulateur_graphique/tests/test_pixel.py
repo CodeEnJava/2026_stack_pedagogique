@@ -1,4 +1,5 @@
-from emulateur_graphique.Graphic import Graphic
+from emulateur_graphique.Graphic import Graphic, GraphicMode
+from emulateur_graphique.Line import Line
 from emulateur_graphique.Pixel import Pixel
 from emulateur_graphique.Point import Point
 
@@ -47,3 +48,4 @@ g.show()
 # print("pas d'erreur   :e = ", e)
 # print("erreur couleur :f = ", f)
 # print("erreur largeur :h = ", h)
+

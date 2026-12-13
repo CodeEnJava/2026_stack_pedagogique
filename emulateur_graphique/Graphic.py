@@ -1,5 +1,7 @@
 from enum import Enum
 
+from emulateur_graphique.Bresenham import Bresenham
+from emulateur_graphique.Line import Line
 from emulateur_graphique.Pixel import Pixel
 from emulateur_graphique.Point import Point
 from emulateur_graphique.couleurs.StringColor import StringColor
@@ -112,6 +114,13 @@ class Graphic:
             y_pixel = self.__height //2 - point.y
 
         return x_pixel, y_pixel
+
+
+#     Evolution pour les prochaines vidéo
+    def draw_line(self,points,color):
+
+        for point in points:
+            self.pixel_on(point, color)
 
 
 
